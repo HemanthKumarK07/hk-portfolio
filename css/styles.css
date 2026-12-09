@@ -2139,3 +2139,17 @@ ol {
     animation: none !important;
   }
 }
+/* Orbit Fix & Responsive Safeguards */
+.orbit--outer { width: calc(var(--orrery-size) * 0.94); height: calc(var(--orrery-size) * 0.94); }
+.orbit--mid { width: calc(var(--orrery-size) * 0.72); height: calc(var(--orrery-size) * 0.72); }
+.orbit--inner { width: calc(var(--orrery-size) * 0.52); height: calc(var(--orrery-size) * 0.52); }
+.planet-assembly { width: calc(var(--orrery-size) * 0.36); height: calc(var(--orrery-size) * 0.36); }
+.orbital-readout { margin-top: 16px; position: relative; z-index: 4; }
+.btn.header-cta { display: none; }
+@media (min-width: 1024px) { .btn.header-cta { display: inline-flex; } }
+@media (prefers-reduced-motion: reduce) {
+     .orbit--outer, .orbit--outer .orbital-node { animation-duration: 36s !important; animation-iteration-count: infinite !important; }
+     .orbit--mid, .orbit--mid .orbital-node { animation-duration: 24s !important; animation-iteration-count: infinite !important; }
+     .orbit--inner, .orbit--inner .orbital-node { animation-duration: 16s !important; animation-iteration-count: infinite !important; }
+     .planet-core { animation-duration: 6.5s !important; animation-iteration-count: infinite !important; }
+}
