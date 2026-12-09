@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050811" />
+  <meta name="description" content="Hemanthkumar Kumaravel (HK) — Software Engineer specializing in Machine Learning, Full-Stack Web Development, and Java/Database Systems." />
+  <title>HK — Hemanthkumar Kumaravel | Software Engineer Portfolio</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Cinematic Cosmic Preloader -->
+  <div id="loader" class="loader" role="status" aria-live="polite" aria-label="Loading HK Portfolio">
+    <div class="loader__nebula" aria-hidden="true"></div>
+    <div class="loader__inner">
+      <div class="loader__ring-wrap" aria-hidden="true">
+        <svg class="loader__svg" viewBox="0 0 160 160">
+          <defs>
+            <linearGradient id="loaderArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f7d88b" />
+              <stop offset="60%" stop-color="#d4a853" />
+              <stop offset="100%" stop-color="#6ce5e8" />
+            </linearGradient>
+          </defs>
+          <circle class="loader__track" cx="80" cy="80" r="68" />
+          <circle id="loader-ring-progress" class="loader__progress" cx="80" cy="80" r="68" />
+        </svg>
+        <img class="loader__emblem" src="assets/hk-emblem.svg" alt="HK Celestial Emblem" width="84" height="84" />
+      </div>
+      <div class="loader__meta">
+        <span class="loader__kicker">HK // ORBITAL TELEMETRY</span>
+        <div class="loader__readout">
+          <span id="loader-status">CALIBRATING EPHEMERIS</span>
+          <span id="loader-percent" class="loader__percent">0%</span>
+        </div>
+      </div>
+      <button id="loader-skip" class="loader__skip" type="button">Skip Intro</button>
+    </div>
+  </div>
+
+  <!-- Celestial Background Layers -->
+  <div class="nebula-backdrop" aria-hidden="true">
+    <div class="nebula-glow nebula-glow--gold"></div>
+    <div class="nebula-glow nebula-glow--cyan"></div>
+    <div class="nebula-glow nebula-glow--violet"></div>
+  </div>
+  <canvas id="celestial-canvas" class="celestial-canvas" aria-hidden="true"></canvas>
+
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress__bar"></div>
+  </div>
+
+  <!-- Site Header -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="HK Home">
+        <span class="brand__badge" aria-hidden="true">
+          <span class="brand__letters">HK</span>
+          <span class="brand__orbit-dot"></span>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">HEMANTHKUMAR</span>
+          <span class="brand__sub">CSE // SOFTWARE ENGINEER</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a class="nav-link is-active" href="#hero" data-section="hero">Origin</a>
+        <a class="nav-link" href="#about" data-section="about">Trajectory</a>
+        <a class="nav-link" href="#projects" data-section="projects">Projects</a>
+        <a class="nav-link" href="#skills" data-section="skills">Capabilities</a>
+        <a class="nav-link" href="#contact" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--sm btn--ghost header-cta" href="#contact">Initiate Contact</a>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+          <span class="nav-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="mobile-drawer__backdrop" data-close-drawer></div>
+    <div class="mobile-drawer__panel">
+      <div class="mobile-drawer__head">
+        <div class="brand">
+          <span class="brand__badge" aria-hidden="true">
+            <span class="brand__letters">HK</span>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">HEMANTHKUMAR K</span>
+            <span class="brand__sub">NAVIGATION CONSOLE</span>
+          </span>
+        </div>
+        <button id="drawer-close" class="icon-btn" type="button" aria-label="Close navigation menu" data-close-drawer>
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <nav class="mobile-nav" aria-label="Mobile Navigation Links">
+        <a class="mobile-nav__link" href="#hero" data-section="hero"><span>00</span> Origin &amp; HK Identity</a>
+        <a class="mobile-nav__link" href="#about" data-section="about"><span>01</span> Trajectory &amp; Education</a>
+        <a class="mobile-nav__link" href="#projects" data-section="projects"><span>02</span> Selected Systems</a>
+        <a class="mobile-nav__link" href="#skills" data-section="skills"><span>03</span> Technical Capabilities</a>
+        <a class="mobile-nav__link" href="#contact" data-section="contact"><span>04</span> Signal Transmission</a>
+      </nav>
+
+      <div class="mobile-drawer__foot">
+        <a class="btn btn--primary btn--full" href="#contact" data-close-drawer>Send a Message</a>
+        <div class="mobile-drawer__socials">
+          <a href="https://github.com/HemanthKumar07" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://linkedin.com/in/HemanthkumarKumaravel" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:hemanthkumarkumaravel@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Document -->
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero section" data-observe-section>
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="eyebrow">
+            <span class="eyebrow__pulse" aria-hidden="true"></span>
+            <span>B.E. CSE '28 &bull; KONGU ENGINEERING COLLEGE &bull; INDIA</span>
+          </div>
+
+          <div class="hk-identity">
+            <div class="hk-monogram" aria-hidden="true">
+              <span class="hk-monogram__glyph">HK</span>
+              <span class="hk-monogram__ring"></span>
+            </div>
+            <div class="hk-identity__meta">
+              <span class="hk-identity__code">CALLSIGN // HK-07</span>
+              <span class="hk-identity__role">ML &bull; FULL-STACK &bull; JAVA SYSTEMS</span>
+            </div>
+          </div>
+
+          <h1 class="hero__title">
+            Hemanthkumar<br />
+            <span class="text-gradient">Kumaravel.</span>
+          </h1>
+
+          <p class="hero__subtitle">
+            Aspiring Software Engineer crafting practical <strong>Machine Learning</strong> pipelines,
+            interactive <strong>Full-Stack</strong> web platforms, and resilient <strong>Java &amp; SQL</strong> architectures.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#projects">
+              <span>Explore Projects</span>
+              <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="btn btn--ghost" href="#contact">Initiate Contact</a>
+            <button id="hero-copy-email" class="btn btn--subtle" type="button" data-copy="hemanthkumarkumaravel@gmail.com">
+              <span class="copy-label">Copy Email</span>
+            </button>
+          </div>
+
+          <dl class="hero__metrics">
+            <div class="metric-card">
+              <dt>Academic Standing</dt>
+              <dd>7.08 <span>CGPA</span></dd>
+            </div>
+            <div class="metric-card">
+              <dt>Featured Builds</dt>
+              <dd>06 <span>Systems</span></dd>
+            </div>
+            <div class="metric-card">
+              <dt>Certification</dt>
+              <dd>IBM <span>DBMS</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Planet & Orbital Animation Stage -->
+        <div class="hero__visual">
+          <div class="orrery-stage" id="orrery-stage" aria-label="Interactive HK Celestial Orbital System">
+            <div class="orrery-halo" aria-hidden="true"></div>
+
+            <!-- Outer Orbital Track -->
+            <div class="orbit orbit--outer">
+              <button class="orbital-node orbital-node--ml" type="button" data-orbit-title="MACHINE LEARNING" data-orbit-detail="CatBoost, Scikit-learn, Pandas & NumPy predictive models" aria-label="Inspect Machine Learning orbit">
+                <span class="orbital-node__dot"></span>
+                <span class="orbital-node__tag">ML</span>
+              </button>
+            </div>
+
+            <!-- Mid Orbital Track -->
+            <div class="orbit orbit--mid">
+              <button class="orbital-node orbital-node--web" type="button" data-orbit-title="FULL-STACK WEB" data-orbit-detail="React.js, Three.js, Node/Express, MongoDB & Supabase" aria-label="Inspect Full-Stack Web orbit">
+                <span class="orbital-node__dot"></span>
+                <span class="orbital-node__tag">WEB</span>
+              </button>
+            </div>
+
+            <!-- Inner Orbital Track -->
+            <div class="orbit orbit--inner">
+              <button class="orbital-node orbital-node--java" type="button" data-orbit-title="CORE SYSTEMS" data-orbit-detail="Java, JDBC, MySQL, C & Data Structures architecture" aria-label="Inspect Core Systems orbit">
+                <span class="orbital-node__dot"></span>
+                <span class="orbital-node__tag">JAVA</span>
+              </button>
+            </div>
+
+            <!-- Planetary Body & Tilted Accretion Rings -->
+            <div class="planet-assembly" id="planet-assembly">
+              <div class="planet-ring planet-ring--back" aria-hidden="true"></div>
+              <div class="planet-core" id="planet-core">
+                <div class="planet-core__surface" aria-hidden="true"></div>
+                <div class="planet-core__terminator" aria-hidden="true"></div>
+                <div class="planet-core__atmosphere" aria-hidden="true"></div>
+                <span class="planet-core__monogram" aria-hidden="true">HK</span>
+              </div>
+              <div class="planet-ring planet-ring--front" aria-hidden="true"></div>
+            </div>
+
+            <!-- Interactive Orbital Readout -->
+            <div class="orbital-readout" id="orbital-readout" aria-live="polite">
+              <span class="orbital-readout__label" id="orbital-readout-title">ORBITAL CORE // HK-07</span>
+              <span class="orbital-readout__detail" id="orbital-readout-detail">Tap or hover a satellite node to inspect engineering orbit</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#about" aria-label="Scroll to Trajectory section">
+        <span class="scroll-cue__text">SCROLL TO EXPLORE</span>
+        <span class="scroll-cue__line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- SECTION TRANSITION: 01 // TRAJECTORY -->
+    <div class="section-divider" aria-hidden="true">
+      <div class="container section-divider__inner">
+        <span class="section-divider__line"></span>
+        <span class="section-divider__tag">01 // TRAJECTORY</span>
+        <span class="section-divider__line"></span>
+      </div>
+    </div>
+
+    <!-- ABOUT & EDUCATION SECTION -->
+    <section id="about" class="about section" data-observe-section>
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">ENGINEERING ORIGIN</span>
+          <h2 class="section-title">Grounded in fundamentals.<br />Built for real-world impact.</h2>
+          <p class="section-lead">
+            Pursuing B.E. Computer Science and Engineering at Kongu Engineering College (2024–2028),
+            combining algorithmic rigor with full-stack craftsmanship and applied machine learning.
+          </p>
+        </div>
+
+        <div class="about__grid">
+          <article class="glass-card about__profile reveal">
+            <div class="card-badge">PROFILE TELEMETRY</div>
+            <h3>Practical software, end to end.</h3>
+            <p>
+              From training gradient-boosted healthcare classifiers in Python to wiring JDBC-backed
+              relational dockets in Java and shipping React + Three.js web ecosystems, I focus on
+              maintainable architecture, clean validation, and responsive user experience.
+            </p>
+
+            <div class="focus-tags">
+              <span class="pill">Machine Learning</span>
+              <span class="pill">Artificial Intelligence</span>
+              <span class="pill">Full-Stack Development</span>
+              <span class="pill">Software Architecture</span>
+            </div>
+
+            <div class="about__quick-facts">
+              <div class="fact-item">
+                <span class="fact-item__label">Primary Base</span>
+                <span class="fact-item__value">Kodaikanal / Perundurai, TN</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-item__label">Certification</span>
+                <span class="fact-item__value">IBM SkillsBuild &mdash; DBMS</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-item__label">Languages</span>
+                <span class="fact-item__value">English &bull; Tamil</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="timeline reveal">
+            <article class="timeline-item glass-card">
+              <div class="timeline-item__top">
+                <span class="timeline-item__year">2024 &ndash; 2028</span>
+                <span class="timeline-item__score">CGPA 7.08</span>
+              </div>
+              <h3>Bachelor of Engineering in Computer Science</h3>
+              <p class="timeline-item__org">Kongu Engineering College</p>
+              <p class="timeline-item__desc">
+                Core coursework in Data Structures, Database Management Systems, Object-Oriented Programming,
+                Operating Systems, and Machine Learning.
+              </p>
+            </article>
+
+            <article class="timeline-item glass-card">
+              <div class="timeline-item__top">
+                <span class="timeline-item__year">2023 &ndash; 2024</span>
+                <span class="timeline-item__score">74%</span>
+              </div>
+              <h3>Higher Secondary Certificate (HSC)</h3>
+              <p class="timeline-item__org">Vivekananda Vidyalaya, Pannaikadu, Kodaikanal</p>
+              <p class="timeline-item__desc">
+                Built analytical foundation in mathematics, physics, and structured problem solving.
+              </p>
+            </article>
+
+            <article class="timeline-item glass-card">
+              <div class="timeline-item__top">
+                <span class="timeline-item__year">2021 &ndash; 2022</span>
+                <span class="timeline-item__score">78%</span>
+              </div>
+              <h3>Secondary School Leaving Certificate (SSLC)</h3>
+              <p class="timeline-item__org">Vivekananda Vidyalaya, Pannaikadu, Kodaikanal</p>
+              <p class="timeline-item__desc">
+                Early academic distinction and disciplined STEM groundwork.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION TRANSITION: 02 // SELECTED SYSTEMS -->
+    <div class="section-divider" aria-hidden="true">
+      <div class="container section-divider__inner">
+        <span class="section-divider__line"></span>
+        <span class="section-divider__tag">02 // SELECTED SYSTEMS</span>
+        <span class="section-divider__line"></span>
+      </div>
+    </div>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="projects section" data-observe-section>
+      <div class="container">
+        <div class="projects__header reveal">
+          <div class="section-head">
+            <span class="section-kicker">SHIPPED &amp; ACADEMIC BUILDS</span>
+            <h2 class="section-title">Selected Systems</h2>
+            <p class="section-lead">
+              Six engineering builds spanning machine learning inference, 3D web ecosystems,
+              relational database systems, and production-ready storefronts.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects by domain">
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All (6)</button>
+            <button class="filter-btn" type="button" data-filter="ml" aria-pressed="false">AI &amp; ML</button>
+            <button class="filter-btn" type="button" data-filter="fullstack" aria-pressed="false">Full-Stack</button>
+            <button class="filter-btn" type="button" data-filter="systems" aria-pressed="false">Java &amp; Systems</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="projects__grid">
+          <!-- Project 1 -->
+          <article class="project-card glass-card reveal" data-category="ml" data-project-id="heart-disease">
+            <div class="project-card__media">
+              <img src="assets/projects/heart-disease-ml.svg" alt="Heart Disease Prediction System ECG waveform and CatBoost ROC artwork" width="800" height="500" loading="lazy" />
+              <span class="project-card__badge">AI &amp; ML &bull; 2026</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Heart Disease Prediction System</h3>
+              <p class="project-card__desc">
+                Machine learning diagnostic pipeline utilizing patient clinical features, preprocessing,
+                feature engineering, and CatBoost classification evaluation.
+              </p>
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>Python</li>
+                <li>CatBoost</li>
+                <li>Pandas</li>
+                <li>Scikit-learn</li>
+              </ul>
+              <div class="project-card__footer">
+                <button class="project-inspect-btn" type="button" data-open-project="heart-disease">
+                  Inspect Architecture <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card glass-card reveal" data-category="fullstack" data-project-id="kalaconnect">
+            <div class="project-card__media">
+              <img src="assets/projects/kalaconnect.svg" alt="KalaConnect 3D artisan mandala and hybrid architecture artwork" width="800" height="500" loading="lazy" />
+              <span class="project-card__badge">Full-Stack &bull; 2026</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">KalaConnect</h3>
+              <p class="project-card__desc">
+                Digital ecosystem empowering rural Indian artisans with interactive Three.js 3D showcases,
+                multilingual i18n localization, and hybrid cloud persistence.
+              </p>
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>React 19</li>
+                <li>Three.js</li>
+                <li>Firebase</li>
+                <li>MongoDB</li>
+              </ul>
+              <div class="project-card__footer">
+                <button class="project-inspect-btn" type="button" data-open-project="kalaconnect">
+                  Inspect Architecture <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card glass-card reveal" data-category="ml" data-project-id="anganwadi">
+            <div class="project-card__media">
+              <img src="assets/projects/anganwadi-nutrition.svg" alt="Smart Anganwadi Nutrition Management dashboard and growth curve artwork" width="800" height="500" loading="lazy" />
+              <span class="project-card__badge">Data &amp; Auth &bull; 2026</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Smart Anganwadi Nutrition System</h3>
+              <p class="project-card__desc">
+                Role-governed Streamlit platform for child nutrition tracking, anthropometric plausibility
+                validation, follow-up queues, and national survey exploration.
+              </p>
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>Python</li>
+                <li>Streamlit</li>
+                <li>Supabase RLS</li>
+                <li>Pandas</li>
+              </ul>
+              <div class="project-card__footer">
+                <button class="project-inspect-btn" type="button" data-open-project="anganwadi">
+                  Inspect Architecture <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card glass-card reveal" data-category="fullstack" data-project-id="srm-pc">
+            <div class="project-card__media">
+              <img src="assets/projects/srm-pc-factory.svg" alt="SRM PC Factory custom hardware rig and Razorpay checkout artwork" width="800" height="500" loading="lazy" />
+              <span class="project-card__badge">Commerce &bull; 2026</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">SRM PC Factory Website</h3>
+              <p class="project-card__desc">
+                Responsive custom PC building storefront featuring hardware showcase, Razorpay payment
+                gateway integration, and direct WhatsApp customer consultation.
+              </p>
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>React.js</li>
+                <li>Bootstrap</li>
+                <li>Tailwind CSS</li>
+                <li>Razorpay</li>
+              </ul>
+              <div class="project-card__footer">
+                <button class="project-inspect-btn" type="button" data-open-project="srm-pc">
+                  Inspect Architecture <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 5 -->
+          <article class="project-card glass-card reveal" data-category="systems" data-project-id="court-case">
+            <div class="project-card__media">
+              <img src="assets/projects/court-case-tracker.svg" alt="Court Case Tracking System relational database schema and JDBC terminal artwork" width="800" height="500" loading="lazy" />
+              <span class="project-card__badge">Java &amp; SQL &bull; 2026</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Court Case Tracking System</h3>
+              <p class="project-card__desc">
+                Structured Java console application managing legal cases, lawyers, and client dockets
+                through parameterized JDBC CRUD transactions and Java Collections.
+              </p>
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>Java</li>
+                <li>JDBC</li>
+                <li>MySQL</li>
+                <li>Collections</li>
+              </ul>
+              <div class="project-card__footer">
+                <button class="project-inspect-btn" type="button" data-open-project="court-case">
+                  Inspect Architecture <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 6 -->
+          <article class="project-card glass-card reveal" data-category="fullstack" data-project-id="feedbackhub">
+            <div class="project-card__media">
+              <img src="assets/projects/feedbackhub.svg" alt="FeedbackHub telemetry waveform and admin analytics console artwork" width="800" height="500" loading="lazy" />
+              <span class="project-card__badge">Full-Stack &bull; 2026</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">FeedbackHub</h3>
+              <p class="project-card__desc">
+                Full-stack feedback collection and administrative triage platform built with React,
+                Bootstrap, Axios REST synchronization, and Node/Express services.
+              </p>
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>React</li>
+                <li>Bootstrap</li>
+                <li>Axios</li>
+                <li>Express</li>
+              </ul>
+              <div class="project-card__footer">
+                <button class="project-inspect-btn" type="button" data-open-project="feedbackhub">
+                  Inspect Architecture <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION TRANSITION: 03 // CAPABILITIES -->
+    <div class="section-divider" aria-hidden="true">
+      <div class="container section-divider__inner">
+        <span class="section-divider__line"></span>
+        <span class="section-divider__tag">03 // CAPABILITIES</span>
+        <span class="section-divider__line"></span>
+      </div>
+    </div>
+
+    <!-- SKILLS & CONSTELLATION SECTION -->
+    <section id="skills" class="skills section" data-observe-section>
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">TECHNICAL CONSTELLATION</span>
+          <h2 class="section-title">Stack &amp; Engineering Matrix</h2>
+          <p class="section-lead">
+            Core languages, frameworks, ML tooling, and database engines I use to design and ship dependable software.
+          </p>
+        </div>
+
+        <div class="skills__grid">
+          <article class="skill-domain glass-card reveal">
+            <div class="skill-domain__head">
+              <span class="skill-domain__index">01</span>
+              <h3>Languages</h3>
+            </div>
+            <p class="skill-domain__note">Typed systems, scripting, and relational querying.</p>
+            <div class="skill-chips">
+              <span class="skill-chip">Java</span>
+              <span class="skill-chip">Python</span>
+              <span class="skill-chip">C</span>
+              <span class="skill-chip">JavaScript</span>
+              <span class="skill-chip">SQL</span>
+            </div>
+          </article>
+
+          <article class="skill-domain glass-card reveal">
+            <div class="skill-domain__head">
+              <span class="skill-domain__index">02</span>
+              <h3>Frontend &amp; UI</h3>
+            </div>
+            <p class="skill-domain__note">Responsive layouts, component architecture, and 3D/motion.</p>
+            <div class="skill-chips">
+              <span class="skill-chip">HTML5</span>
+              <span class="skill-chip">CSS3</span>
+              <span class="skill-chip">React.js</span>
+              <span class="skill-chip">Bootstrap</span>
+              <span class="skill-chip">Tailwind CSS</span>
+              <span class="skill-chip">Three.js</span>
+            </div>
+          </article>
+
+          <article class="skill-domain glass-card reveal">
+            <div class="skill-domain__head">
+              <span class="skill-domain__index">03</span>
+              <h3>Machine Learning</h3>
+            </div>
+            <p class="skill-domain__note">Data hygiene, feature pipelines, and predictive modeling.</p>
+            <div class="skill-chips">
+              <span class="skill-chip">CatBoost</span>
+              <span class="skill-chip">Pandas</span>
+              <span class="skill-chip">NumPy</span>
+              <span class="skill-chip">Scikit-learn</span>
+              <span class="skill-chip">Streamlit</span>
+            </div>
+          </article>
+
+          <article class="skill-domain glass-card reveal">
+            <div class="skill-domain__head">
+              <span class="skill-domain__index">04</span>
+              <h3>Databases &amp; Tools</h3>
+            </div>
+            <p class="skill-domain__note">Persistence, cloud auth, and daily engineering workflows.</p>
+            <div class="skill-chips">
+              <span class="skill-chip">MySQL</span>
+              <span class="skill-chip">MongoDB</span>
+              <span class="skill-chip">Supabase</span>
+              <span class="skill-chip">Firebase</span>
+              <span class="skill-chip">Git &amp; GitHub</span>
+              <span class="skill-chip">VS Code</span>
+              <span class="skill-chip">IntelliJ IDEA</span>
+              <span class="skill-chip">Google Colab</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION TRANSITION: 04 // TRANSMISSION -->
+    <div class="section-divider" aria-hidden="true">
+      <div class="container section-divider__inner">
+        <span class="section-divider__line"></span>
+        <span class="section-divider__tag">04 // TRANSMISSION</span>
+        <span class="section-divider__line"></span>
+      </div>
+    </div>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact section" data-observe-section>
+      <div class="container">
+        <div class="contact__grid">
+          <div class="contact__info reveal">
+            <span class="section-kicker">OPEN SIGNAL</span>
+            <h2 class="section-title">Let's build something<br />enduring together.</h2>
+            <p class="section-lead">
+              Available for software engineering internships, full-stack collaborations,
+              and applied ML builds. Reach out directly or send a transmission below.
+            </p>
+
+            <div class="channel-list">
+              <div class="channel-card glass-card">
+                <div>
+                  <span class="channel-card__label">EMAIL</span>
+                  <a class="channel-card__value" href="mailto:hemanthkumarkumaravel@gmail.com">hemanthkumarkumaravel@gmail.com</a>
+                </div>
+                <button class="btn btn--sm btn--subtle" type="button" data-copy="hemanthkumarkumaravel@gmail.com">Copy</button>
+              </div>
+
+              <div class="channel-card glass-card">
+                <div>
+                  <span class="channel-card__label">PHONE</span>
+                  <a class="channel-card__value" href="tel:+917339651882">+91 73396 51882</a>
+                </div>
+                <button class="btn btn--sm btn--subtle" type="button" data-copy="+91 7339651882">Copy</button>
+              </div>
+
+              <div class="channel-links">
+                <a class="btn btn--ghost" href="https://github.com/HemanthKumar07" target="_blank" rel="noopener noreferrer">
+                  GitHub / HemanthKumar07
+                </a>
+                <a class="btn btn--ghost" href="https://linkedin.com/in/HemanthkumarKumaravel" target="_blank" rel="noopener noreferrer">
+                  LinkedIn Profile
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form glass-card reveal" novalidate>
+            <div class="contact-form__head">
+              <h3>Send a Direct Transmission</h3>
+              <span class="contact-form__status">READY</span>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-name">Your Name</label>
+              <input id="contact-name" name="name" type="text" placeholder="e.g. Priya Sharma" autocomplete="name" required />
+              <span class="form-error" id="error-name" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-email">Email Address</label>
+              <input id="contact-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required />
+              <span class="form-error" id="error-email" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-topic">Collaboration Focus</label>
+              <select id="contact-topic" name="topic">
+                <option value="Software Engineering Internship">Software Engineering Internship</option>
+                <option value="Full-Stack Web Project">Full-Stack Web Project</option>
+                <option value="Machine Learning Collaboration">Machine Learning Collaboration</option>
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="4" placeholder="Tell me about the project, role, or timeline..." required></textarea>
+              <span class="form-error" id="error-message" role="alert"></span>
+            </div>
+
+            <div class="contact-form__actions">
+              <button class="btn btn--primary btn--full" type="submit">Transmit Message</button>
+            </div>
+
+            <div id="form-feedback" class="form-feedback" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/favicon.svg" alt="HK Logo" width="28" height="28" />
+        <span>&copy; 2026 Hemanthkumar Kumaravel (HK). Crafted in pure HTML, CSS &amp; Vanilla JS.</span>
+      </div>
+      <div class="footer-actions">
+        <span id="motion-status" class="motion-status">MOTION: FULL</span>
+        <a class="btn btn--sm btn--subtle" href="#hero">Back to Orbit &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT ARCHITECTURE MODAL -->
+  <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel glass-card">
+      <button id="modal-close" class="icon-btn modal__close" type="button" aria-label="Close project details" data-close-modal>
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <div class="modal__media">
+        <img id="modal-img" src="assets/projects/heart-disease-ml.svg" alt="" width="800" height="500" />
+      </div>
+      <div class="modal__body">
+        <span id="modal-badge" class="project-card__badge"></span>
+        <h3 id="modal-title" class="modal__title"></h3>
+        <p id="modal-summary" class="modal__summary"></p>
+
+        <div class="modal__section">
+          <h4>Engineering Highlights</h4>
+          <ul id="modal-highlights" class="modal__highlights"></ul>
+        </div>
+
+        <div class="modal__section">
+          <h4>Stack</h4>
+          <ul id="modal-tech" class="tech-list"></ul>
+        </div>
+
+        <div class="modal__actions">
+          <a class="btn btn--primary" href="https://github.com/HemanthKumar07" target="_blank" rel="noopener noreferrer">
+            View GitHub Profile &rarr;
+          </a>
+          <button class="btn btn--ghost" type="button" data-close-modal>Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

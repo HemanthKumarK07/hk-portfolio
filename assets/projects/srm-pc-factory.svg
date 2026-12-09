@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <radialGradient id="pcBg" cx="60%" cy="40%" r="75%">
+      <stop offset="0%" stop-color="#172447" />
+      <stop offset="60%" stop-color="#0b1022" />
+      <stop offset="100%" stop-color="#050711" />
+    </radialGradient>
+    <linearGradient id="pcAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6ce5e8" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#pcBg)" />
+  <g transform="translate(410, 75)">
+    <rect width="290" height="350" rx="18" fill="#0d142a" stroke="url(#pcAccent)" stroke-opacity="0.45" stroke-width="2" />
+    <rect x="24" y="28" width="242" height="150" rx="12" fill="#080d1d" stroke="#ffffff" stroke-opacity="0.1" />
+    <circle cx="92" cy="103" r="42" stroke="#6ce5e8" stroke-width="3" />
+    <circle cx="92" cy="103" r="24" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="4 4" />
+    <circle cx="92" cy="103" r="6" fill="#f7d88b" />
+    <circle cx="198" cy="103" r="42" stroke="#8b5cf6" stroke-width="3" />
+    <circle cx="198" cy="103" r="24" stroke="#6ce5e8" stroke-width="2" stroke-dasharray="4 4" />
+    <circle cx="198" cy="103" r="6" fill="#6ce5e8" />
+    <rect x="24" y="198" width="146" height="46" rx="8" fill="#131e3d" stroke="#f7d88b" stroke-opacity="0.35" />
+    <text x="40" y="226" fill="#f7d88b" font-family="monospace" font-size="13" font-weight="700">GPU BUS x16</text>
+    <rect x="184" y="198" width="82" height="46" rx="8" fill="#131e3d" stroke="#6ce5e8" stroke-opacity="0.35" />
+    <text x="225" y="226" text-anchor="middle" fill="#6ce5e8" font-family="monospace" font-size="12">PSU</text>
+    <rect x="24" y="264" width="242" height="58" rx="10" fill="#121a35" />
+    <text x="40" y="290" fill="#f7f4eb" font-family="sans-serif" font-size="14" font-weight="600">Custom Build Ready</text>
+    <text x="40" y="310" fill="#6ce5e8" font-family="monospace" font-size="11">RAZORPAY CHECKOUT • WHATSAPP</text>
+  </g>
+  <g transform="translate(76, 118)">
+    <text x="0" y="0" fill="#6ce5e8" font-family="monospace" font-size="12" letter-spacing="2">HARDWARE STOREFRONT</text>
+    <text x="0" y="42" fill="#f7f4eb" font-family="sans-serif" font-size="30" font-weight="700">SRM PC Factory</text>
+    <text x="0" y="76" fill="#94a3b8" font-family="monospace" font-size="13">React.js • Bootstrap • Tailwind</text>
+    <path d="M0 118 H260" stroke="url(#pcAccent)" stroke-width="2" stroke-opacity="0.5" />
+    <rect x="0" y="148" width="240" height="74" rx="12" fill="#0d142a" stroke="#ffffff" stroke-opacity="0.12" />
+    <text x="20" y="178" fill="#f7d88b" font-family="monospace" font-size="12">INSTANT QUOTE &amp; PAY</text>
+    <text x="20" y="202" fill="#cbd5e1" font-family="sans-serif" font-size="13">Integrated payment + live support</text>
+  </g>
+</svg>

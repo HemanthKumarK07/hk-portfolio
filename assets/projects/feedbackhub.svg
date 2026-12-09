@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <radialGradient id="fhBg" cx="40%" cy="40%" r="75%">
+      <stop offset="0%" stop-color="#1d183b" />
+      <stop offset="55%" stop-color="#0d1226" />
+      <stop offset="100%" stop-color="#050812" />
+    </radialGradient>
+    <linearGradient id="fhWave" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6ce5e8" />
+      <stop offset="50%" stop-color="#a78bfa" />
+      <stop offset="100%" stop-color="#f7d88b" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#fhBg)" />
+  <g transform="translate(80, 90)">
+    <rect width="380" height="320" rx="16" fill="#0c1225" fill-opacity="0.9" stroke="#a78bfa" stroke-opacity="0.3" />
+    <text x="28" y="42" fill="#a78bfa" font-family="monospace" font-size="12" letter-spacing="2">RESPONSE TELEMETRY</text>
+    <path d="M28 190 Q90 110, 150 170 T270 130 T352 150" stroke="url(#fhWave)" stroke-width="4" stroke-linecap="round" fill="none" />
+    <path d="M28 220 Q95 160, 165 205 T285 170 T352 195" stroke="#6ce5e8" stroke-opacity="0.35" stroke-width="2" fill="none" />
+    <circle cx="150" cy="170" r="5" fill="#6ce5e8" />
+    <circle cx="270" cy="130" r="6" fill="#f7d88b" />
+    <rect x="28" y="246" width="150" height="48" rx="10" fill="#141c38" />
+    <text x="44" y="275" fill="#f7f4eb" font-family="monospace" font-size="13">React + Axios</text>
+    <rect x="194" y="246" width="158" height="48" rx="10" fill="#141c38" />
+    <text x="210" y="275" fill="#6ce5e8" font-family="monospace" font-size="13">REST API Sync</text>
+  </g>
+  <g transform="translate(495, 118)">
+    <rect width="225" height="122" rx="14" fill="#0c1225" stroke="#6ce5e8" stroke-opacity="0.3" />
+    <text x="22" y="34" fill="#6ce5e8" font-family="monospace" font-size="11">LIVE STREAM</text>
+    <rect x="22" y="52" width="180" height="10" rx="5" fill="#1d2747" />
+    <rect x="22" y="52" width="144" height="10" rx="5" fill="#6ce5e8" />
+    <rect x="22" y="74" width="180" height="10" rx="5" fill="#1d2747" />
+    <rect x="22" y="74" width="118" height="10" rx="5" fill="#a78bfa" />
+    <rect x="22" y="96" width="180" height="10" rx="5" fill="#1d2747" />
+    <rect x="22" y="96" width="160" height="10" rx="5" fill="#f7d88b" />
+  </g>
+  <g transform="translate(495, 266)">
+    <rect width="225" height="116" rx="14" fill="#0c1225" stroke="#f7d88b" stroke-opacity="0.3" />
+    <text x="22" y="36" fill="#f7d88b" font-family="monospace" font-size="11">ADMIN CONSOLE</text>
+    <text x="22" y="68" fill="#f7f4eb" font-family="sans-serif" font-size="18" font-weight="700">FeedbackHub</text>
+    <text x="22" y="92" fill="#94a3b8" font-family="monospace" font-size="11">Bootstrap 5 • Express</text>
+  </g>
+</svg>
